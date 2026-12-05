@@ -13,6 +13,20 @@ SipocCRMModel.getListaClientesSipoc = async () => {
   return await connection.runQuery(query);
 };
 
-
+SipocCRMModel.getContratosPorSubsidiaria = async (id_subsidiary) => {
+  const query = `
+    SELECT 
+      co.contract_type, 
+      ct.name, 
+      co.subject, 
+      COUNT(co.description) AS all_services 
+    FROM tblcontracts co 
+    INNER JOIN tblcontracts_types ct ON co.contract_type = ct.id 
+    WHERE co.id_subsidiary = ? 
+      AND co.contract_type IS NOT NULL 
+    GROUP BY co.contract_type, ct.name, co.subject
+  `;
+  return await connection.runQuery(query, [id_subsidiary]);
+};
 
 module.exports = SipocCRMModel;

@@ -4,7 +4,8 @@ const SipocCRMController = require("./../controllers/SipocCRMController");
 
 // Ruta para obtener todo el staff
 router.get("/getListaClientesSipoc", SipocCRMController.getListaClientesSipoc);
-
+// Ruta para obtener los contratos
+router.post("/getContratosPorSubsidiaria", SipocCRMController.getContratosPorSubsidiaria);
 
 
 module.exports = router;
