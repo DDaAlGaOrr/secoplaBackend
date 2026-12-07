@@ -38,7 +38,7 @@ SipocCRMModel.getAreasRnpPorSubsidiaria = async (id_subsidiary) => {
   const query = `
     SELECT 
       co.id,
-      co.content,
+      ct.name,
       co.description,
       co.subject,
       co.client,
