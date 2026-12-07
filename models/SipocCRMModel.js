@@ -36,19 +36,27 @@ SipocCRMModel.getAreasRnpPorSubsidiaria = async (id_subsidiary) => {
   }
 
   const query = `
-    SELECT DISTINCT 
-      co.area
+    SELECT 
+      co.id,
+      co.content,
+      co.description,
+      co.subject,
+      co.client,
+      co.id_subsidiary,
+      co.area,
+      co.contract_type,
+      co.hash,
+      co.id_hh,
+      co.used,
+      co.id_kepler
     FROM tblcontracts co
     INNER JOIN tblcontracts_types ct ON co.contract_type = ct.id
     WHERE co.id_subsidiary = ?
-      AND co.area IS NOT NULL
-      AND co.area != ''
       AND (ct.name LIKE '%RNP%' OR co.subject LIKE '%RNP%')
-    ORDER BY co.area ASC
   `;
 
   return await connection.runQuery(query, [id_subsidiary]);
-};1
+};
 
 
 
